@@ -350,7 +350,10 @@ void Keyboard_Handler_Requester(void)
     // No buttons then the anykey is used
     if(!Nbr_Buttons)
     {
-        if(key_on) Req_Pressed_Button = 1;
+        if(key_on)
+        {
+            Req_Pressed_Button = 1;
+        }
     }
     else
     {

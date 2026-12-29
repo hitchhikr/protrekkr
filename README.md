@@ -4,7 +4,7 @@ a traditional samples tracker which can (mainly) be used to create electronic mu
 targeting small sized intros, demos or games.
 
 It’s a heavily modified version of the old NoiseTrekker 2 which was made by
-Juan Antonio Arguelles Rius aka Arguru.
+the late Juan Antonio Arguelles Rius aka Arguru.
 
 Currently the tracker is available on Windows, Linux, FreeBSD, NetBSD, Amiga OS4, AROS, MorphOS, Mac OS (ppc, x86, x64 & arm64) and Haiku OS.<br><br>
 Standalone replay routines are available for most of these Operating Systems and also for the PlayStation Portable & PlayStation Vita.<br>
@@ -39,7 +39,8 @@ So far, ProTrekkr was used in these intros or demos (the ones i'm aware of, at l
 <a href="http://www.pouet.net/prod.php?which=54589" target=_parent>Primitive by Brainstorm</a><br>
 <a href="http://www.pouet.net/prod.php?which=55302" target=_parent>Mozog by Mayhem</a><br>
 <a href="http://www.pouet.net/prod.php?which=55505" target=_parent>Buenzli 19 invitation by clrsrc</a><br>
-<br>Also some sampled tune from the tracker has been used in the end part of this Atari ST demo :<br><br>
+<a href="http://www.pouet.net/prod.php?which=80098" target=_parent>Crutokk by Clrsrc</a><br>
+<br>Also some sampled tune from the tracker has been used in the end part of this Atari ST demo:<br><br>
 <a href="http://www.pouet.net/prod.php?which=50486" target=_parent>Morphonic lab.VI by checkpoint</a><br>
 <br>And a module done by BitArts (Norbert Röcher) with the tracker (in MP3 format): <a href="https://hitchhikr.net/bitarts%20-%20nightflight.mp3" target=_parent>NightFlight</a>
 <br><br>Some more music also produced with the tracker:<br><br>
@@ -57,6 +58,8 @@ So far, ProTrekkr was used in these intros or demos (the ones i'm aware of, at l
 <a href="https://soundcloud.com/daniel-human/drum-n-bass-january-2016" target=_parent>Drum N Bass by Fabulous Dazaster</a><br>
 <a href="https://soundcloud.com/waxing-and-waning/the-world-is-czars-5th-iteration" target=_parent>The World Is Czars - 5th Iteration by Waxing And Waning</a><br>
 <br>And some videos:<br><br>
+<a href="https://www.youtube.com/watch?v=tl2YgUl_2MM" target=_parent>Psychic Driving by Dolmancé</a><br>
+<a href="https://www.youtube.com/watch?v=tniUJjrsbm0" target=_parent>Le Rush by Dolmancé</a><br>
 <a href="https://www.youtube.com/watch?v=cPWsMaTnOBU" target=_parent>Aftertaste by Dolmancé</a><br>
 <a href="https://www.youtube.com/watch?v=_GqFWlDcXZk" target=_parent>This Is What You Get by Dolmancé</a><br>
 <a href="https://www.youtube.com/watch?v=dy-se36OgN4" target=_parent>Artificially Sanctified by Dolmancé</a><br>

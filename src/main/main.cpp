@@ -146,14 +146,17 @@ char FullScreen = FALSE;
 char FullScreen_Desktop = FALSE;
 int Cur_Left = SDL_WINDOWPOS_CENTERED;
 int Cur_Top = SDL_WINDOWPOS_CENTERED;
-int Cur_Width = SCREEN_WIDTH;
-int Cur_Height = SCREEN_HEIGHT;
-int Windowed_Width = SCREEN_WIDTH;
-int Windowed_Height = SCREEN_HEIGHT;
-int FullScreen_Width = SCREEN_WIDTH;
-int FullScreen_Height = SCREEN_HEIGHT;
-int FullScreen_Desktop_Width = SCREEN_WIDTH;
-int FullScreen_Desktop_Height = SCREEN_HEIGHT;
+int Cur_Width;
+int Cur_Height;
+int SCREEN_WIDTH;
+int SCREEN_HEIGHT;
+int SCREEN_SCALE;
+int Windowed_Width;
+int Windowed_Height;
+int FullScreen_Width;
+int FullScreen_Height;
+int FullScreen_Desktop_Width;
+int FullScreen_Desktop_Height;
 int Save_Cur_Width = -1;
 int Save_Cur_Height = -1;
 int First_Time;
@@ -280,6 +283,23 @@ KEYCORE Default_Keyboard[] =
 };
 
 LPKEYCORE *Cur_Keyboard = Default_Keyboard;
+
+// ------------------------------------------------------
+// Set the UI scale
+void set_ui_scale(int scale)
+{
+    SCREEN_SCALE = scale;
+    SCREEN_WIDTH = DEF_SCREEN_WIDTH * scale;
+    SCREEN_HEIGHT = DEF_SCREEN_HEIGHT * scale;
+    Cur_Width = SCREEN_WIDTH;
+    Cur_Height = SCREEN_HEIGHT;
+    Windowed_Width = SCREEN_WIDTH;
+    Windowed_Height = SCREEN_HEIGHT;
+    FullScreen_Width = SCREEN_WIDTH;
+    FullScreen_Height = SCREEN_HEIGHT;
+    FullScreen_Desktop_Width = SCREEN_WIDTH;
+    FullScreen_Desktop_Height = SCREEN_HEIGHT;
+}
 
 // ------------------------------------------------------
 // Functions
@@ -516,6 +536,14 @@ int main(int argc, char *argv[])
     UINT32 Path_Length;
 #endif
 
+    // Fill the default
+    SCREEN_WIDTH = DEF_SCREEN_WIDTH;
+    SCREEN_HEIGHT = DEF_SCREEN_HEIGHT;
+    set_ui_scale(1);
+    SCREEN_SCALE = 1;
+    SCREEN_WIDTH = DEF_SCREEN_WIDTH * SCREEN_SCALE;
+    SCREEN_HEIGHT = DEF_SCREEN_HEIGHT * SCREEN_SCALE;
+ 
     SDL_SetHint(SDL_HINT_TRACKPAD_IS_TOUCH_ONLY, "1");
 
     if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_NOPARACHUTE) < 0)
@@ -626,6 +654,8 @@ int main(int argc, char *argv[])
     {
         Orig_Screen_Width = Current_Screen_Mode.w;
         Orig_Screen_Height = Current_Screen_Mode.h;
+        if(Current_Screen_Mode.w < SCREEN_WIDTH) SCREEN_WIDTH = Current_Screen_Mode.w;
+        if(Current_Screen_Mode.h < SCREEN_HEIGHT) SCREEN_HEIGHT = Current_Screen_Mode.h - 100;
         Startup_Width = Orig_Screen_Width;
         Startup_Height = Orig_Screen_Height;
         if(Startup_Width < SCREEN_WIDTH) Startup_Width = SCREEN_WIDTH;
@@ -649,6 +679,8 @@ int main(int argc, char *argv[])
     {
         Orig_Screen_Width = Screen_Modes[Cur_Screen_Mode].w;
         Orig_Screen_Height = Screen_Modes[Cur_Screen_Mode].h;
+        if(Screen_Modes[Cur_Screen_Mode].w < SCREEN_WIDTH) SCREEN_WIDTH = Screen_Modes[Cur_Screen_Mode].w;
+        if(Screen_Modes[Cur_Screen_Mode].h < SCREEN_HEIGHT) SCREEN_HEIGHT = Screen_Modes[Cur_Screen_Mode].h - 100;
         Startup_Width = Orig_Screen_Width;
         Startup_Height = Orig_Screen_Height;
         if(Startup_Width < SCREEN_WIDTH) Startup_Width = SCREEN_WIDTH;
@@ -767,6 +799,7 @@ int main(int argc, char *argv[])
     Ptk_Palette[0].b = 0;
 
     First_Time = TRUE;
+
     if(!Open_Window(Cur_Width, Cur_Height))
     {
         Message_Error((char *) SDL_GetError());
@@ -1262,17 +1295,17 @@ void Reize_UI()
     glDrawBuffer(GL_BACK);
     glViewport(0, 0, Cur_Width, Cur_Height);
     CONSOLE_WIDTH = Cur_Width;
-    CHANNELS_WIDTH = Cur_Width - 20;
-    TRACKS_WIDTH = Cur_Width - 20 - PAT_COL_NOTE;
-    CONSOLE_HEIGHT = Cur_Height;
-    CONSOLE_HEIGHT2 = Cur_Height;
-    MAX_PATT_SCREEN_X = Cur_Width - 19;
+    CHANNELS_WIDTH = Cur_Width - (20 * SCREEN_SCALE);
+    TRACKS_WIDTH = Cur_Width - (20 * SCREEN_SCALE) - (PAT_COL_NOTE * SCREEN_SCALE);
+    CONSOLE_HEIGHT = Cur_Height / SCREEN_SCALE;
+    CONSOLE_HEIGHT2 = Cur_Height / SCREEN_SCALE;
+    MAX_PATT_SCREEN_X = Cur_Width - (19 * SCREEN_SCALE);
     Set_Pattern_Size();
-    restx = CONSOLE_WIDTH - 640;
-    resty = CONSOLE_HEIGHT - 492;
-    CONSOLE_HEIGHT2 = CONSOLE_HEIGHT - 42;
-    fsize = 638 + restx;
-    Visible_Columns = CONSOLE_WIDTH / 128;
+    restx = CONSOLE_WIDTH - (640 * SCREEN_SCALE);
+    resty = CONSOLE_HEIGHT - (492 * SCREEN_SCALE);
+    CONSOLE_HEIGHT2 = CONSOLE_HEIGHT - (42 * SCREEN_SCALE);
+    fsize = (638 * SCREEN_SCALE) + restx;
+    Visible_Columns = CONSOLE_WIDTH / (128 * SCREEN_SCALE);
 }
 
 // ------------------------------------------------------

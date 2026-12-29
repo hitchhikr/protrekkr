@@ -311,7 +311,7 @@ void Enter_2D_Mode(float Width, float Height)
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
     glLoadIdentity();
-    glOrtho(0.0, _Width, _Height, 0.0, 0.0, 1.0);
+    glOrtho(0.0, _Width / (GLfloat) SCREEN_SCALE, _Height / (GLfloat) SCREEN_SCALE, 0.0, 0.0, 1.0);
     memset(Num_Vertices, 0, sizeof(Num_Vertices));
     memset(Num_Tx, 0, sizeof(Num_Tx));
 }
@@ -369,16 +369,18 @@ void Leave_2d_Mode(void)
 // Draw a horizontal line
 void DrawHLine(int y, int x, int x2, int Color)
 {
+    GLfloat Width;
     GLfloat r = (GLfloat) Ptk_Palette[Color].r / 255.0f;
     GLfloat g = (GLfloat) Ptk_Palette[Color].g / 255.0f;
     GLfloat b = (GLfloat) Ptk_Palette[Color].b / 255.0f;
-//    GLfloat a = (GLfloat) Ptk_Palette[Color].a / 255.0f;
-    GLfloat Width = (GLfloat) ((x2 - x) + 1);
 
     if(!check_vertices_buffer())
     {
         return;
     }
+
+    Width = (GLfloat) ((x2 - x) + 1);
+
     Vertices[Drawing_Priority][Num_Vertices[Drawing_Priority]].x = (GLfloat) x; Vertices[Drawing_Priority][Num_Vertices[Drawing_Priority]].y = (GLfloat) y;
     Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].r = r; Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].g = g; Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].b = b;// Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].a = a;
     Num_Vertices[Drawing_Priority]++;
@@ -400,16 +402,18 @@ void DrawHLine(int y, int x, int x2, int Color)
 // Draw a vertical line
 void DrawVLine(int x, int y, int y2, int Color)
 {
+    GLfloat Height;
     GLfloat r = (GLfloat) Ptk_Palette[Color].r / 255.0f;
     GLfloat g = (GLfloat) Ptk_Palette[Color].g / 255.0f;
     GLfloat b = (GLfloat) Ptk_Palette[Color].b / 255.0f;
-//    GLfloat a = (GLfloat) Ptk_Palette[Color].a / 255.0f;
-    GLfloat Height = (GLfloat) ((y2 - y) + 1);
 
     if(!check_vertices_buffer())
     {
         return;
     }
+
+    Height = (GLfloat) ((y2 - y) + 1);
+
     Vertices[Drawing_Priority][Num_Vertices[Drawing_Priority]].x = (GLfloat) x; Vertices[Drawing_Priority][Num_Vertices[Drawing_Priority]].y = (GLfloat) y;
     Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].r = r; Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].g = g; Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].b = b;// Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].a = a;
     Num_Vertices[Drawing_Priority]++;
@@ -434,12 +438,12 @@ void DrawPixel(int x, int y, int Color)
     GLfloat r = (GLfloat) Ptk_Palette[Color].r / 255.0f;
     GLfloat g = (GLfloat) Ptk_Palette[Color].g / 255.0f;
     GLfloat b = (GLfloat) Ptk_Palette[Color].b / 255.0f;
-//    GLfloat a = (GLfloat) Ptk_Palette[Color].a / 255.0f;
 
     if(!check_vertices_buffer())
     {
         return;
     }
+
     Vertices[Drawing_Priority][Num_Vertices[Drawing_Priority]].x = (GLfloat) x; Vertices[Drawing_Priority][Num_Vertices[Drawing_Priority]].y = (GLfloat) y;
     Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].r = r; Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].g = g; Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].b = b;// Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].a = a;
     Num_Vertices[Drawing_Priority]++;
@@ -462,17 +466,20 @@ void DrawPixel(int x, int y, int Color)
 void Fill_Rect(int x, int y,
                int x2, int y2)
 {
+    GLfloat Width;
+    GLfloat Height;
     GLfloat r = (GLfloat) Ptk_Palette[FgColor].r / 255.0f;
     GLfloat g = (GLfloat) Ptk_Palette[FgColor].g / 255.0f;
     GLfloat b = (GLfloat) Ptk_Palette[FgColor].b / 255.0f;
-//    GLfloat a = (GLfloat) Ptk_Palette[FgColor].a / 255.0f;
-    GLfloat Width = (GLfloat) (x2 - x);
-    GLfloat Height = (GLfloat) (y2 - y); 
 
     if(!check_vertices_buffer())
     {
         return;
     }
+
+    Width = (GLfloat) (x2 - x);
+    Height = (GLfloat) (y2 - y); 
+
     Vertices[Drawing_Priority][Num_Vertices[Drawing_Priority]].x = (GLfloat) x; Vertices[Drawing_Priority][Num_Vertices[Drawing_Priority]].y = (GLfloat) y;
     Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].r = r; Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].g = g; Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].b = b;// Colors[Drawing_Priority][Num_Vertices[Drawing_Priority]].a = a;
     Num_Vertices[Drawing_Priority]++;
@@ -492,7 +499,7 @@ void Fill_Rect(int x, int y,
 
 // ------------------------------------------------------
 // Draw a picture
-void Draw_Textured_Rectangle(int x, int y, int x1, int y1, int Width, int Height, int index, int Blend)
+void Draw_Textured_Rectangle(int x, int y, int x1, int y1, int width, int height, int index, int Blend)
 {
     if(index != -1)
     {
@@ -500,6 +507,7 @@ void Draw_Textured_Rectangle(int x, int y, int x1, int y1, int Width, int Height
         {
             return;
         }
+
         // Store the vertices and coords for this one texture index
         Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (x1 / (float) TEXTURES_SIZE) + (GLfloat) x;
         Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (y1 / (float) TEXTURES_SIZE) + (GLfloat) y;
@@ -508,20 +516,20 @@ void Draw_Textured_Rectangle(int x, int y, int x1, int y1, int Width, int Height
         Num_Tx[Drawing_Priority][index]++;
 
         Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (x1 / (float) TEXTURES_SIZE) + (GLfloat) x;
-        Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (Height / (float) TEXTURES_SIZE) + (y1 / (float) TEXTURES_SIZE) + (GLfloat) y;
+        Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (height / (float) TEXTURES_SIZE) + (y1 / (float) TEXTURES_SIZE) + (GLfloat) y;
         Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = 0.0f + (GLfloat) x;
-        Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (GLfloat) Height + (GLfloat) y;
+        Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (GLfloat) height + (GLfloat) y;
         Num_Tx[Drawing_Priority][index]++;
 
-        Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (Width / (float) TEXTURES_SIZE) + (x1 / (float) TEXTURES_SIZE) + (GLfloat) x;
-        Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (Height / (float) TEXTURES_SIZE) + (y1 / (float) TEXTURES_SIZE) + (GLfloat) y;
-        Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (GLfloat) Width + (GLfloat) x;
-        Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (GLfloat) Height + (GLfloat) y;
+        Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (width / (float) TEXTURES_SIZE) + (x1 / (float) TEXTURES_SIZE) + (GLfloat) x;
+        Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (height / (float) TEXTURES_SIZE) + (y1 / (float) TEXTURES_SIZE) + (GLfloat) y;
+        Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (GLfloat) width + (GLfloat) x;
+        Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (GLfloat) height + (GLfloat) y;
         Num_Tx[Drawing_Priority][index]++;
 
-        Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (Width / (float) TEXTURES_SIZE) + (x1 / (float) TEXTURES_SIZE) + (GLfloat) x;
+        Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (width / (float) TEXTURES_SIZE) + (x1 / (float) TEXTURES_SIZE) + (GLfloat) x;
         Coords_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = (y1 / (float) TEXTURES_SIZE) + (GLfloat) y;
-        Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (GLfloat) Width + (GLfloat) x;
+        Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].x = (GLfloat) width + (GLfloat) x;
         Vertices_Tx[Drawing_Priority][index][Num_Tx[Drawing_Priority][index]].y = 0.0f + (GLfloat) y;
         Num_Tx[Drawing_Priority][index]++;
     }

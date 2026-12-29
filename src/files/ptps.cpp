@@ -717,7 +717,10 @@ int Save_Ptp(FILE *in, int Simulate, char *FileName, int ascii)
             {   // Tracks
                 if(!Track_Is_Muted(k))
                 {
-                    memset(ascii_patt_line, 0, sizeof(ascii_patt_line));
+                    if(ascii)
+                    {
+                        memset(ascii_patt_line, 0, sizeof(ascii_patt_line));
+                    }
                     TmpPatterns_Tracks = TmpPatterns_Rows + (k * PATTERN_BYTES);
                     for(j = 0; j < New_patternLines[pwrite]; j++)
                     {   // Rows

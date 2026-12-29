@@ -4556,12 +4556,12 @@ void Set_Pattern_Size()
     if(Large_Patterns)
     {
         Patterns_Lines_Offset = 132;
-        DISPLAYED_LINES = ((Cur_Height - (256 + sub)) / chars_height);
+        DISPLAYED_LINES = ((Cur_Height - ((256 + sub) * SCREEN_SCALE)) / chars_height);
     }
     else
     {
         Patterns_Lines_Offset = 0;
-        DISPLAYED_LINES = ((Cur_Height - (384 + sub)) / chars_height);
+        DISPLAYED_LINES = ((Cur_Height - ((384 + sub) * SCREEN_SCALE)) / chars_height);
     }
     VIEWLINE = (DISPLAYED_LINES / 2);
 }

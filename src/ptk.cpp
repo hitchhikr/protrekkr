@@ -5824,6 +5824,11 @@ No_Key:;
 // Retrieve mouse data
 char Check_Mouse_No_Button(int x, int y, int xs, int ys)
 {
+    x *= SCREEN_SCALE;
+    y *= SCREEN_SCALE;
+    xs *= SCREEN_SCALE;
+    ys *= SCREEN_SCALE;
+
     if(Mouse.x > x && Mouse.x < x + xs && Mouse.y > y && Mouse.y < y + ys + 1)
     {
         return(1);
@@ -5833,6 +5838,11 @@ char Check_Mouse_No_Button(int x, int y, int xs, int ys)
 
 char Check_Mouse(int x, int y, int xs, int ys)
 {
+    x *= SCREEN_SCALE;
+    y *= SCREEN_SCALE;
+    xs *= SCREEN_SCALE;
+    ys *= SCREEN_SCALE;
+    
     if(!gui_pushed && Mouse.x > x && Mouse.x < x + xs && Mouse.y > y && Mouse.y < y + ys + 1)
     {
         gui_lx = x;

@@ -5,6 +5,7 @@ V2.8.5:
   - Finish the import of ScreamTracker 3 modules.
   - Finish the ASCII export.
   - Add an SDL sound driver.
+  - Replace Attrac3 compression with QOA.
 
 V3.0.0:
 

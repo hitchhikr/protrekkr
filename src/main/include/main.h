@@ -40,8 +40,9 @@
 // ------------------------------------------------------
 // Constants
 // Minimum specs
-#define SCREEN_WIDTH 800
-#define SCREEN_HEIGHT 600
+#define DEF_SCREEN_WIDTH 800
+#define DEF_SCREEN_HEIGHT 600
+#define DEF_SCREEN_SCALE 2
 #define SCREEN_BPP 8
 
 // Masks
@@ -83,6 +84,9 @@ extern int Keyboard_Notes_Bound[256];
 extern int Env_Change;
 extern int key_on;
 extern char Keyboard_Name[];
+extern int SCREEN_SCALE;
+extern int SCREEN_WIDTH;
+extern int SCREEN_HEIGHT;
 
 // ------------------------------------------------------
 // Functions
