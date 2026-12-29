@@ -107,7 +107,6 @@ void *AUDIO_Thread(void *arg)
 int AUDIO_Init_Driver(void (*Mixer)(UINT8 *, UINT32))
 {
     AUDIO_Mixer = Mixer;
-
     return(AUDIO_Create_Sound_Buffer(AUDIO_Milliseconds));
 }
 
@@ -172,7 +171,6 @@ int AUDIO_Create_Sound_Buffer(int milliseconds)
 #endif
 
     Thread_Running = 0;
-
     return(FALSE);
 }
 
